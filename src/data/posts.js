@@ -1,6 +1,15 @@
 // Blog index data. Shared by the blog page and per-route SEO metadata.
 export const posts = [
   {
+    slug: "/blog/what-is-fiskana",
+    title: "What Fiskana Is and What It Actually Does",
+    date: "December 2026",
+    dateISO: "2026-12-01",
+    excerpt:
+      "A plain description of the product, including the line it does not cross. Fiskana prepares and checks. You file.",
+    tag: "Product",
+  },
+  {
     slug: "/blog/dead-letter-queues-safe-recovery",
     title: "Dead-Letter Queues: Designing Safe Message Recovery in Distributed Systems",
     date: "November 2026",

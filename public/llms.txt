@@ -28,6 +28,7 @@ decisions and what each one cost, what broke, and what I would change.
 ## Writing
 
 - Dead-letter queues and safe recovery: https://www.halxdocs.com/blog/dead-letter-queues-safe-recovery
+- What Fiskana is and what it does: https://www.halxdocs.com/blog/what-is-fiskana
 - Signed run receipts in reqit: https://www.halxdocs.com/blog/signed-run-receipts
 - One engine, many doors: https://www.halxdocs.com/blog/one-engine-many-doors
 - HTTP request engine in Go: https://www.halxdocs.com/blog/http-request-engine-in-go

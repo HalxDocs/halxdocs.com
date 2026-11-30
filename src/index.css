@@ -1824,3 +1824,89 @@ button {
     text-align: left;
   }
 }
+
+/* ─── Fiskana post: callout, tables, lists ─── */
+.article-callout {
+  padding: 16px 18px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--text);
+  background: var(--surface);
+  margin: 24px 0 8px;
+}
+
+.article-callout p {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.article-callout strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.article-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 4px 0 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.article-table th,
+.article-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-table th {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.article-table td:first-child {
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.article-table tr:last-child td {
+  border-bottom: none;
+}
+
+.article-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.article-list li {
+  margin-bottom: 8px;
+  padding-left: 2px;
+}
+
+@media (max-width: 480px) {
+  .article-table {
+    min-width: 460px;
+    font-size: 12px;
+  }
+
+  .article-table th,
+  .article-table td {
+    padding: 9px 10px;
+  }
+}
