@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+
 function NameLink({ href, mark = false, children }) {
   return (
     <a
@@ -64,6 +66,20 @@ export default function Hero() {
         color: "var(--text)",
       }}
     >
+      <a
+        href="https://fiskana.africa"
+        target="_blank"
+        rel="noreferrer"
+        className="launch-banner"
+      >
+        <span className="launch-banner-tag font-mono">NEW</span>
+        <span className="launch-banner-text">Just launched Fiskana</span>
+        <span className="launch-banner-cta">
+          Check it out
+          <ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" />
+        </span>
+      </a>
+
       <h1
         style={{
           fontSize: "clamp(30px, 6vw, 38px)",
@@ -107,6 +123,27 @@ export default function Hero() {
           <NameLink href="https://aegis-labx.vercel.app/" mark>
             Aegis
           </NameLink>
+        </p>
+        <p
+          style={{
+            margin: 0,
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            columnGap: 6,
+            rowGap: 2,
+          }}
+        >
+          <span>Founder of</span>
+          <a
+            href="https://fiskana.africa"
+            target="_blank"
+            rel="noreferrer"
+            className="founder-link"
+          >
+            <img src="/fiskana-icon.png" alt="" aria-hidden="true" />
+            Fiskana
+          </a>
         </p>
       </div>
 
@@ -162,13 +199,6 @@ export default function Hero() {
           Book a call
         </a>
       </div>
-
-      <a href="#contact" className="hero-status">
-        <span className="hero-status-dot" aria-hidden="true" />
-        <span>
-          Open to backend, platform, software, training, consulting, and collaborations
-        </span>
-      </a>
     </section>
   );
 }

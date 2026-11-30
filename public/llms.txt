@@ -1,74 +1,52 @@
 # HalxDocs
 
-> Full-Stack Engineer (Backend-Focused) | Go & TypeScript Developer. Based in Nigeria.
+> Backend-focused software engineer. Distributed systems, developer tools and engineering case studies written from the code. Open to backend, platform and software engineering roles, plus technical training, consulting and collaborations.
 
 ## About
 
-HalxDocs is a full-stack software engineer specializing in backend systems, APIs, SaaS platforms, and developer tooling. I take contract work — fintech backends, SaaS products, CLIs, and API-heavy systems.
+I build backends in Go and TypeScript: APIs, queue workers, internal tools, and the
+parts that have to keep working after launch.
 
-My primary languages are Go (Gin) and TypeScript. I work across the stack when needed.
+Most of my time currently goes to distributed systems — consensus, replication, and
+the failure modes you only meet under real traffic. I'm also doing early research into
+spacecraft software under the name HALX-9: CubeSats, spacecraft subsystems, flight
+software, simulation, and mission verification. That work is still research, not a
+product or a company announcement.
+
+I write case studies that include the parts most portfolios leave out: constraints,
+decisions and what each one cost, what broke, and what I would change.
+
+## Case studies
+
+- reqit — one Go request engine behind a desktop app, CLI, runner, scheduler, load tester and MCP server: https://www.halxdocs.com/work/reqit
+- DLQ Inspector — safe dead-letter queue inspection and replay: https://www.halxdocs.com/work/dlq-inspector
+- Aegis — deterministic failure simulator and drift guard: https://www.halxdocs.com/work/aegis
+- Myshoplet — commerce for Nigerian small businesses: https://www.halxdocs.com/work/myshoplet
+- 274Lab — a 26-week JAMB practice platform: https://www.halxdocs.com/work/274lab
+- Index: https://www.halxdocs.com/work
+
+## Writing
+
+- Dead-letter queues and safe recovery: https://www.halxdocs.com/blog/dead-letter-queues-safe-recovery
+- Signed run receipts in reqit: https://www.halxdocs.com/blog/signed-run-receipts
+- One engine, many doors: https://www.halxdocs.com/blog/one-engine-many-doors
+- HTTP request engine in Go: https://www.halxdocs.com/blog/http-request-engine-in-go
+- Two implementations, one truth: https://www.halxdocs.com/blog/two-implementations-one-truth
+- Learning Raft by building it: https://www.halxdocs.com/blog/learning-raft-in-go
+- Why I built reqit: https://www.halxdocs.com/blog/why-i-built-reqit
+- Index: https://www.halxdocs.com/blog
+
+## Side project
+
+- nocaeb — a local, deterministic mission lab for small satellites. Pre-alpha, not flight software: https://github.com/HalxDocs/nocaeb
 
 ## Links
 
-- Website: https://halxdocs.com
+- Website: https://www.halxdocs.com
 - X / Twitter: https://x.com/HalxDocs
 - GitHub: https://github.com/HalxDocs
 - LinkedIn: https://www.linkedin.com/in/halx-docs-633272344
 - npm: https://www.npmjs.com/~halxdocs
 - Medium: https://medium.com/@halxdocs
 - Email: halxdocs@gmail.com
-- Cal.com / Booking: https://cal.com/halxdocs
-- Blog: https://halxdocs.com/blog
-
-## Blog posts
-
-- Symphony Wedding App — Why I Built It: https://halxdocs.com/blog/symphony-wedding-app
-- BiblePlus Production Fix: https://halxdocs.com/blog/bibleplus-production-fix
-- Why I Built reqit: https://halxdocs.com/blog/reqit-postman
-- Why I Created Jsonstack: https://halxdocs.com/blog/WhyICreatedJsonstack
-
-## Projects
-
-### Myshoplet — https://myshoplet.com
-All-in-one e-commerce SaaS for Nigerian SMBs. Nigeria's answer to Shopify + WhatsApp Business + Tidio. Tech stack: Next.js, Node.js, Express, TypeScript, Tailwind CSS, MongoDB, Paystack, Twilio, Anthropic Claude API, Cloudinary, Vercel.
-
-### 274Lab — https://274lab.com
-Structured 26-week JAMB/UTME practice platform. Students pick 4 subjects, take weekly timed quizzes with real JAMB scoring (+4/−1), get per-subject weak-topic analysis, wrong-answer explanations, live leaderboard, and weekly WhatsApp reports to parents. Built with React 19, Firebase, Tailwind CSS, Paystack.
-
-### reqit — https://reqit.vercel.app
-Local-first, open-source HTTP API client for developers. Desktop alternative to Postman/Insomnia. Built with Go (Wails v2) and React. Everything is stored as plain JSON files — no account, no cloud, no telemetry.
-
-### jsonstack — https://jsonstack.dev
-Fast, browser-based JSON viewer and formatter built to handle large files that break other tools. Collapsible tree view, fast search, path copying.
-
-### lazydb — https://github.com/HalxDocs/lazydb
-Keyboard-driven terminal UI for databases (Postgres, MySQL, SQLite). Built in Go with bubbletea and lipgloss. Like lazygit but for SQL.
-
-### contextpack — https://npmjs.com/package/@halxdocs/contextpack
-Open-source CLI that bundles an entire codebase into one LLM-ready markdown or JSON file. Published to npm.
-
-### Nigerian Fintech Backend (client)
-Production backend for a Nigerian mobile banking app — phone-number-first auth, OTP brute-force lockout, atomic wallet creation via MongoDB transactions, full ledger system. NestJS + TypeScript + MongoDB.
-
-### Norah's Beauty Hub — https://norahsbeautyhub.pxxl.click
-Full-stack e-commerce platform for a Nigerian beauty brand. React + Node.js + MongoDB + Paystack.
-
-## Technical skills
-
-- Languages: Go, TypeScript, JavaScript
-- Backend: Go (Gin), Node.js, Express, NestJS
-- Frontend: React, Next.js, Tailwind CSS
-- Databases: MongoDB, PostgreSQL, Firebase Firestore
-- Infra / Cloud: Vercel, Render, AWS, Docker
-- Payments: Paystack
-- AI: Anthropic Claude API
-- Media: Cloudinary
-- Tools: Git, Postman, Wails, bubbletea
-
-## Availability
-
-Available for contract work — backend systems, SaaS platforms, CLI tools, and API-heavy projects. Book a call at https://cal.com/halxdocs
-
-## LLM summary
-
-HalxDocs is a Nigerian full-stack engineer (backend-focused). Primary stack: Go (Gin), TypeScript, Node.js, React, MongoDB, PostgreSQL. Creator of reqit, jsonstack, lazydb, contextpack — open-source developer tools. Builds fintech backends, SaaS platforms, and APIs for clients.
+- Booking: https://cal.com/halxdocs

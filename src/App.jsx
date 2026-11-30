@@ -10,6 +10,7 @@ import Currently from "./components/Currently";
 import SelectedWork from "./components/SelectedWork";
 import Opportunities from "./components/Opportunities";
 import Footer from "./components/Footer";
+import Seo from "./components/Seo";
 
 import Work from "./pages/Work";
 import CaseStudy from "./pages/CaseStudy";
@@ -48,6 +49,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <Seo />
       <Navbar dark={dark} onToggleDark={() => setDark((p) => !p)} />
       <Routes>
         <Route path="/" element={<Home />} />

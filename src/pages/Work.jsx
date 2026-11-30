@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "../data/caseStudies";
@@ -94,14 +93,6 @@ function MoreLink({ href, label }) {
 }
 
 export default function Work() {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Work — Case studies — HalxDocs";
-    return () => {
-      document.title = previous;
-    };
-  }, []);
-
   const withStudy = new Set(caseStudies.map((study) => study.slug));
   const more = projects.filter(
     (project) => !project.caseStudy || !withStudy.has(project.caseStudy)

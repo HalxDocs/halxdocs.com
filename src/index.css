@@ -460,30 +460,91 @@ button {
   }
 }
 
-/* ─── Hero availability line ─── */
-.hero-status {
+/* ─── Hero: launch banner + founder line ─── */
+.launch-banner {
   display: inline-flex;
-  align-items: flex-start;
-  gap: 7px;
-  margin-top: 18px;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-bottom: 28px;
+  padding: 6px 8px 6px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.launch-banner:hover {
+  background: var(--surface);
+  border-color: var(--text);
+}
+
+.launch-banner-tag {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+.launch-banner-text {
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.launch-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.02em;
   color: var(--text-muted);
-  text-decoration: none;
+  white-space: nowrap;
   transition: color 0.15s;
 }
 
-.hero-status-dot {
-  margin-top: 4px;
-  flex-shrink: 0;
-}
-
-.hero-status:hover {
+.launch-banner:hover .launch-banner-cta {
   color: var(--text);
 }
 
-.hero-status-dot,
+.founder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.founder-link img {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+  margin-bottom: 1px;
+}
+
+@media (max-width: 390px) {
+  .launch-banner {
+    gap: 8px;
+  }
+
+  .launch-banner-text {
+    font-size: 11.5px;
+  }
+
+  .launch-banner-cta {
+    font-size: 10px;
+  }
+}
+
 .opp-status-dot {
   width: 6px;
   height: 6px;
@@ -504,7 +565,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-status-dot,
   .opp-status-dot {
     animation: none;
   }

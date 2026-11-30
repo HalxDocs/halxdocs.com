@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies, getCaseStudy } from "../data/caseStudies";
@@ -80,15 +79,6 @@ function ExternalLinks({ study }) {
 export default function CaseStudy() {
   const { slug } = useParams();
   const study = getCaseStudy(slug);
-
-  useEffect(() => {
-    if (!study) return;
-    const previous = document.title;
-    document.title = `${study.name} — Case study — HalxDocs`;
-    return () => {
-      document.title = previous;
-    };
-  }, [study]);
 
   if (!study) return <NotFound />;
 

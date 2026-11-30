@@ -1,64 +1,6 @@
 import { Link } from "react-router-dom";
 import LikeButton from "../components/LikeButton";
-
-const posts = [
-  {
-    slug: "/blog/dead-letter-queues-safe-recovery",
-    title: "Dead-Letter Queues: Designing Safe Message Recovery in Distributed Systems",
-    date: "November 2026",
-    excerpt:
-      "Why replaying a failed batch is never just a button, and what a safe recovery path actually needs.",
-    tag: "Distributed Systems",
-  },
-  {
-    slug: "/blog/signed-run-receipts",
-    title: "Every API Request Now Leaves a Signed Receipt",
-    date: "November 2026",
-    excerpt:
-      "reqit 2.6.0 writes a redacted, hash-chained, signed receipt for every run. What is inside one, how verification works, and where the guarantee stops.",
-    tag: "Release",
-  },
-  {
-    slug: "/blog/one-engine-many-doors",
-    title: "One Engine, Many Doors",
-    date: "November 2026",
-    excerpt:
-      "One Go package sits behind reqit's desktop app, CLI, runner, scheduler, load tester, and MCP server. Here's how that holds up.",
-    tag: "Architecture",
-  },
-  {
-    slug: "/blog/http-request-engine-in-go",
-    title: "Building an HTTP Request Engine in Go",
-    date: "November 2026",
-    excerpt:
-      "What happens between hitting Send and getting a response: connection reuse, auth, timeouts, and timing each phase with httptrace.",
-    tag: "Engineering",
-  },
-  {
-    slug: "/blog/two-implementations-one-truth",
-    title: "Two Implementations, One Truth",
-    date: "November 2026",
-    excerpt:
-      "A Go simulator and a TypeScript port can both look right and still describe different systems. Here's how I check, and what happened when I audited the check.",
-    tag: "Case Study",
-  },
-  {
-    slug: "/blog/learning-raft-in-go",
-    title: "Learning Raft by Building It in Go",
-    date: "October 2026",
-    excerpt:
-      "What building Raft actually taught me about distributed systems, from RPC and timeouts to why agreeing is harder than connecting.",
-    tag: "Distributed Systems",
-  },
-  {
-    slug: "/blog/why-i-built-reqit",
-    title: "Why I Built Reqit",
-    date: "October 2026",
-    excerpt:
-      "reqit started with a small annoyance: an API client that wanted an account before it would send a request. So I built the one I wanted.",
-    tag: "Build Story",
-  },
-];
+import { posts } from "../data/posts";
 
 const paths = [
   {
