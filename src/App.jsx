@@ -41,10 +41,12 @@ function Home() {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    const themeColor = document.head.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", dark ? "#0A0A0A" : "#ffffff");
   }, [dark]);
 
   return (
