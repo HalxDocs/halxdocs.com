@@ -134,17 +134,17 @@ export default function Opportunities() {
               margin: 0,
             }}
           >
-            If my work has been useful to you, you can support me on Floss Africa.
+            If my work has been useful to you, you can support me here.
           </p>
         </div>
 
         <a
-          href="https://flossafrica.com/m/halxdocs"
+          href="https://myhappr.com/halxdocs"
           target="_blank"
           rel="noreferrer"
           className="btn-secondary"
         >
-          Sponsor me
+          Support me
         </a>
       </div>
     </section>
