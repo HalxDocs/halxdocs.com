@@ -1,6 +1,15 @@
 // Blog index data. Shared by the blog page and per-route SEO metadata.
 export const posts = [
   {
+    slug: "/blog/agent-lens-poisoned-mcp-tools",
+    title: "I Built a Security Scanner That Detects Poisoned MCP Tool Descriptions in Go",
+    date: "December 2026",
+    dateISO: "2026-12-02",
+    excerpt:
+      "When APIs become tools for AI agents, descriptions become part of the attack surface. Here's the heuristic scanner I added to reqit to catch poisoned MCP definitions.",
+    tag: "Security",
+  },
+  {
     slug: "/blog/what-is-fiskana",
     title: "What Fiskana Is and What It Actually Does",
     date: "December 2026",

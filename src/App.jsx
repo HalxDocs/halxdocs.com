@@ -24,6 +24,7 @@ import OneEngineManyDoors from "./pages/blog/OneEngineManyDoors";
 import SignedRunReceipts from "./pages/blog/SignedRunReceipts";
 import DeadLetterQueues from "./pages/blog/DeadLetterQueues";
 import WhatIsFiskana from "./pages/blog/WhatIsFiskana";
+import AgentLens from "./pages/blog/AgentLens";
 import Graveyard from "./pages/Graveyard";
 import NotFound from "./pages/NotFound";
 
@@ -68,6 +69,7 @@ export default function App() {
         <Route path="/blog/signed-run-receipts" element={<SignedRunReceipts />} />
         <Route path="/blog/dead-letter-queues-safe-recovery" element={<DeadLetterQueues />} />
         <Route path="/blog/what-is-fiskana" element={<WhatIsFiskana />} />
+        <Route path="/blog/agent-lens-poisoned-mcp-tools" element={<AgentLens />} />
         <Route path="/api-graveyard" element={<Graveyard />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
