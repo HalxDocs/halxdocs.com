@@ -116,8 +116,8 @@ export default function Work() {
       <h1 className="work-h1">How the systems actually work.</h1>
 
       <p className="work-intro">
-        Five projects, written up properly: what I was trying to fix, what I chose, and
-        what went wrong. No pitch deck.
+        {caseStudies.length} projects, written up properly: what I was trying to fix, what I
+        chose, and what went wrong. No pitch deck.
       </p>
 
       <div className="work-domains font-mono">
