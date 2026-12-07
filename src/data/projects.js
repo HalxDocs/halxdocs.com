@@ -2,6 +2,17 @@
 // and the /work index. `caseStudy` points at a long-form entry in caseStudies.js.
 export const projects = [
   {
+    title: "Fiskana",
+    description:
+      "Tax-compliance software for Nigeria. Fiskana prepares invoices, checks Rev360 figures, keeps evidence and runs sourced compliance checks. It does not file to NRS or claim accreditation.",
+    live: "https://fiskana.africa",
+    github: "https://github.com/HalxDocs/fiskana",
+    category: "products",
+    featured: true,
+    stack: ["Go", "React", "PostgreSQL", "TypeScript"],
+    caseStudy: "fiskana",
+  },
+  {
     title: "reqit",
     description:
       "An API client that doesn't ask you to sign in. Collections live in Git, requests run through a Go engine, and every phase of a request gets timed.",

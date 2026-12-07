@@ -4,6 +4,13 @@ import { posts } from "../data/posts";
 
 const paths = [
   {
+    title: "Fiskana",
+    note: "The Nigerian VAT and Rev360 product I'm building, in plain terms.",
+    posts: [
+      { label: "What Fiskana is", to: "/blog/what-is-fiskana" },
+    ],
+  },
+  {
     title: "New to distributed systems",
     note: "Start here if consensus and at-least-once still feel abstract.",
     posts: [

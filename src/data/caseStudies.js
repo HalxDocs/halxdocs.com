@@ -17,7 +17,7 @@ export const caseStudies = [
     duration: "Ongoing",
     stack: ["Go", "Wails", "TypeScript", "SQLite", "Git"],
     metrics: [
-      { value: "880+", label: "downloads" },
+      { value: "900+", label: "downloads" },
       { value: "6", label: "surfaces on one engine" },
       { value: "2.6", label: "current release" },
     ],
@@ -116,7 +116,7 @@ export const caseStudies = [
       },
     ],
     outcome: [
-      "reqit is what I use every day. It has 880+ downloads and a 2.6 release with signed receipts and an MCP server. Adding the scheduler and load tester didn't require a second request engine, which was the whole bet.",
+      "reqit is what I use every day. It has 900+ downloads and a 2.6 release with signed receipts and an MCP server. Adding the scheduler and load tester didn't require a second request engine, which was the whole bet.",
       "Not everything is finished. The sync story is still a design sketch, and I'm not sure it can stay local-first without becoming the thing I disliked. That's the next hard question.",
     ],
     next: [
@@ -127,6 +127,7 @@ export const caseStudies = [
     related: [
       { label: "One Engine, Many Doors", to: "/blog/one-engine-many-doors" },
       { label: "Every API Request Now Leaves a Signed Receipt", to: "/blog/signed-run-receipts" },
+      { label: "Detecting Poisoned MCP Tool Descriptions", to: "/blog/agent-lens-poisoned-mcp-tools" },
     ],
   },
   {
@@ -144,7 +145,7 @@ export const caseStudies = [
     duration: "2026",
     stack: ["Go", "Cobra", "SQLite", "SQS", "RabbitMQ"],
     metrics: [
-      { value: "112", label: "downloads" },
+      { value: "110+", label: "downloads" },
       { value: "5", label: "failure classes" },
       { value: "0", label: "messages lost by design" },
     ],
@@ -242,7 +243,7 @@ export const caseStudies = [
       },
     ],
     outcome: [
-      "v1.1, 112 downloads, and a recovery flow I trust. The bigger win was writing the article. Putting the pipeline on paper exposed how much risk was hiding inside \"just replay it\".",
+      "v1.1, 110+ downloads, and a recovery flow I trust. The bigger win was writing the article. Putting the pipeline on paper exposed how much risk was hiding inside \"just replay it\".",
     ],
     next: [
       "Add brokers without letting broker-specific weirdness leak into the core.",
@@ -635,6 +636,152 @@ export const caseStudies = [
       "Offline mode that doesn't corrupt attempts.",
     ],
     related: [],
+  },
+  {
+    slug: "fiskana",
+    name: "Fiskana",
+    kicker: "Tax preparation that says what it will not do",
+    category: "Product engineering",
+    year: "2026",
+    status: "Live · launched",
+    live: "https://fiskana.africa",
+    github: "https://github.com/HalxDocs/fiskana",
+    summary:
+      "Tax-compliance software for Nigeria. Fiskana prepares invoices, checks Rev360 figures, keeps evidence and runs sourced compliance checks. It does not file to NRS or claim accreditation.",
+    role: "Founder and engineer. Product, backend, invoicing, verification.",
+    duration: "Ongoing",
+    stack: ["Go", "Gin", "React", "TypeScript", "PostgreSQL", "Redis", "Bachs"],
+    metrics: [
+      { value: "7.5%", label: "VAT added automatically" },
+      { value: "4%", label: "Development Levy checked" },
+      { value: "12", label: "Rev360 periods per check" },
+    ],
+    problem: [
+      "VAT invoicing and Rev360 checks are hard to get right because a portal shows a number without explaining what is wrong. Accountants are caught in the middle, blamed for penalties and failed uploads.",
+      "The tempting shortcut was to draw an IRN, a QR code, or a claim of filing. But no approved NRS channel was live. The product has to be honest about what it checks and who still files.",
+    ],
+    constraints: [
+      "Honesty is a feature: no fake IRN, no filing QR, no claim of NRS accreditation.",
+      "Fiskana prepares and checks. The human responsible for filing files.",
+      "VAT at 7.5%; CIT at 30%, or 0% for a qualifying small company; 4% Development Levy.",
+      "Issued invoices are immutable; corrections are separate credit notes.",
+      "Evidence logs are append-only; corrections are notes, not edits.",
+      "Every compliance finding needs a source, confidence level, and rule ID.",
+    ],
+    architecture: {
+      caption:
+        "One source of truth for tax rules, a small append-only record layer, and comparison checks that turn portal confusion into inspectable findings.",
+      layers: [
+        {
+          label: "Surfaces",
+          nodes: ["Invoicing", "Compliance Health Check", "Rev360 Rescue", "Evidence Log", "Accountant portal"],
+        },
+        {
+          label: "API",
+          nodes: ["Go / Gin", "Customer realm", "Admin realm", "Tenant scoping", "Rate limits"],
+        },
+        {
+          label: "Rules",
+          nodes: ["Pure functions", "Versioned rule set", "Sourced rules", "CIT check", "Penalty check"],
+        },
+        {
+          label: "Data",
+          nodes: ["PostgreSQL", "Append-only audit", "Immutable invoices", "Credit notes", "Subscriptions"],
+        },
+        {
+          label: "Money",
+          nodes: ["Bachs checkout", "Signed webhooks", "HMAC", "Plan expiry", "No auto-renew"],
+        },
+      ],
+      note:
+        "Rev360 checks are comparisons. Fiskana has no access to NRS; figures are typed by the user.",
+    },
+    decisions: [
+      {
+        title: "Say what it will not do",
+        body:
+          "The boundary is explicit in the landing page, legal copy, API and invoice output: no NRS filing yet, no IRN or filing QR, no tax payment, no accreditation.",
+        tradeoff:
+          "The product sounds less dramatic. Honesty beats a demo that looks complete.",
+      },
+      {
+        title: "Immutable records, separate corrections",
+        body:
+          "Issued invoices cannot be edited. A correction is a separate immutable credit note. Evidence attempts are append-only; corrections are added as notes.",
+        tradeoff:
+          "The user must think in corrections, not edit history. That is the point.",
+      },
+      {
+        title: "Pure rules, sourced output",
+        body:
+          "Core computation is pure. Findings print rule IDs, legal references, confidence, source, and pending practitioner review.",
+        tradeoff:
+          "More work to keep a versioned source for every number. Less chance of a magic figure.",
+      },
+      {
+        title: "Separate confirmed from estimated exposure",
+        body:
+          "The Health Check never blends confirmed and estimated exposure into one scary number.",
+        tradeoff:
+          "The output is longer. The result is more honest.",
+      },
+      {
+        title: "Evidence log for portal failure",
+        body:
+          "Attempts record what happened, with timestamps, Rev360 references, receipt references, and corrections. A payment-status checklist and waiver/extension draft exist, not a promise of a waiver.",
+        tradeoff:
+          "More records to keep. Far better than arguing from screenshots in DMs.",
+      },
+      {
+        title: "No auto-renew, signed webhooks",
+        body:
+          "One-time plans last 30 days. Payment events are signed, verified and idempotent. Callbacks alone never grant access; plan expiry and overrides are audited.",
+        tradeoff:
+          "Users must renew deliberately. The operator keeps control.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Portal shows something strange",
+        problem:
+          "Rev360 can show nil tax, missing other income, a wrong levy base, WHT problems, or unit errors without explaining which document is wrong.",
+        solution:
+          "Computation Check compares expected CIT and 4% Development Levy against figures copied from Rev360. Findings like C2, C5, C6, C7, plus a pre-upload checklist, point at what to hold or correct.",
+      },
+      {
+        title: "Penalty that should not exist",
+        problem:
+          "A penalty can appear for a filing that was missed, a payment that never reconciled, or a return nobody completed.",
+        solution:
+          "Penalty and Ledger Check recomputes penalties from a cited rule set, checks unclaimed WHT credits, missing receipts, duplicate references, and tenant mismatches. A waiver letter can be drafted; the accountant reviews and signs.",
+      },
+      {
+        title: "Fake completion is tempting",
+        problem:
+          "A prototype can look finished by drawing an IRN or filing QR, or claiming submission happened.",
+        solution:
+          "Submit/retry paths return a clear not-live result. IRN and filing QR appear only after a real filing exists.",
+      },
+      {
+        title: "Broadcast with zero recipients",
+        problem:
+          "Admin broadcast can look sent while no email addresses are reachable.",
+        solution:
+          "Audience counts are shown before sending; in-app delivery works without email. Failed or unconfigured email does not pretend success.",
+      },
+    ],
+    outcome: [
+      "Fiskana is launched at fiskana.africa. The public promise is exactly the boundary: Fiskana prepares and checks. You file.",
+      "The engineering lesson was that honesty changes architecture. No-fake-filing is not a marketing note; it changes output formats, endpoint responses, legal copy, and tests.",
+    ],
+    next: [
+      "Direct filing to NRS once an approved channel is proven.",
+      "Accountant evidence packs and document drafts.",
+      "Developer API, E-invoice Preflight, Tax Rules API, signed compliance webhooks.",
+    ],
+    related: [
+      { label: "What Fiskana Is and What It Actually Does", to: "/blog/what-is-fiskana" },
+    ],
   },
 ];
 
