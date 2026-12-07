@@ -1,3 +1,5 @@
+import { trackEvent } from "../lib/analytics";
+
 const engagements = [
   {
     label: "Backend engineering",
@@ -99,6 +101,7 @@ export default function Opportunities() {
           target="_blank"
           rel="noreferrer"
           className="cta-btn"
+          onClick={() => trackEvent("book_call", { source: "opportunities" })}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = "translate(2px, 2px)";
             e.currentTarget.style.boxShadow = "1px 1px 0 var(--text)";
@@ -110,7 +113,11 @@ export default function Opportunities() {
         >
           Book a call
         </a>
-        <a href="mailto:halxdocs@gmail.com" className="email-link">
+        <a
+          href="mailto:halxdocs@gmail.com"
+          className="email-link"
+          onClick={() => trackEvent("email_me", { source: "opportunities" })}
+        >
           Email me
         </a>
         <a
@@ -118,6 +125,7 @@ export default function Opportunities() {
           target="_blank"
           rel="noreferrer"
           className="email-link"
+          onClick={() => trackEvent("linkedin", { source: "opportunities" })}
         >
           LinkedIn
         </a>
@@ -153,6 +161,7 @@ export default function Opportunities() {
           target="_blank"
           rel="noreferrer"
           className="btn-secondary"
+          onClick={() => trackEvent("support", { source: "opportunities" })}
         >
           Support me
         </a>
