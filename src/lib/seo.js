@@ -76,6 +76,31 @@ function webPageSchema(meta) {
   };
 }
 
+export function breadcrumbSchema(meta) {
+  const items = [{ name: "Home", item: `${SITE_URL}/` }];
+  if (meta.path !== "/") {
+    if (meta.path.startsWith("/work/") && meta.path !== "/work/evaluate") {
+      items.push({ name: "Work", item: `${SITE_URL}/work` });
+    } else if (meta.path.startsWith("/work")) {
+      items.push({ name: "Work", item: `${SITE_URL}/work` });
+    }
+    if (meta.path.startsWith("/blog/")) {
+      items.push({ name: "Writing", item: `${SITE_URL}/blog` });
+    }
+    items.push({ name: meta.title.split(" — ")[0], item: `${SITE_URL}${meta.path}` });
+  }
+
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
+  };
+}
+
 function articleSchema(meta, kind) {
   return {
     "@type": kind,

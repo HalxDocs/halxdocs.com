@@ -5,6 +5,7 @@ import {
   DEFAULT_IMAGE,
   SITE_NAME,
   SITE_URL,
+  breadcrumbSchema,
   getRouteMeta,
   personSchema,
   websiteSchema,
@@ -61,7 +62,7 @@ export default function Seo() {
     }
     script.textContent = JSON.stringify({
       "@context": "https://schema.org",
-      "@graph": [personSchema(), websiteSchema(), ...meta.schema],
+      "@graph": [personSchema(), websiteSchema(), breadcrumbSchema(meta), ...meta.schema],
     });
   }, [pathname]);
 
