@@ -45,7 +45,7 @@ export default function Opportunities() {
           <span className="opp-status-dot" aria-hidden="true" />
           Open to work
         </span>
-        <span className="font-mono">Remote · WAT (GMT+1) · Q1 2027</span>
+        <span className="font-mono">Remote · WAT (GMT+1) · Available now</span>
       </div>
 
       <h2 id="opportunities-title" className="opp-title">
@@ -57,6 +57,16 @@ export default function Opportunities() {
         engineering roles. I also take on technical training, consulting, and
         collaborations when the problem is interesting enough.
       </p>
+
+      <div className="opp-fit">
+        <p className="label" style={{ marginBottom: 10 }}>
+          Best first send
+        </p>
+        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.65, color: "var(--text-muted)" }}>
+          Send me a backend service, queue, API, incident or public repo you want
+          reviewed. I&apos;ll reply with concrete findings, not a generic pitch.
+        </p>
+      </div>
 
       <div className="opp-grid">
         {engagements.map((item, index) => (
