@@ -1,5 +1,5 @@
-import { caseStudies } from "../data/caseStudies";
-import { posts } from "../data/posts";
+import { caseStudies } from "../data/caseStudies.js";
+import { posts } from "../data/posts.js";
 
 export const SITE_URL = "https://www.halxdocs.com";
 export const SITE_NAME = "HalxDocs";
