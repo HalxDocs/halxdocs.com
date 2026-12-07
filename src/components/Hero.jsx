@@ -1,11 +1,14 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { trackEvent } from "../lib/analytics";
 
-function NameLink({ href, mark = false, children }) {
+function NameLink({ href, mark = false, children, onClick }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
+      onClick={onClick}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -71,6 +74,7 @@ export default function Hero() {
         target="_blank"
         rel="noreferrer"
         className="launch-banner"
+        onClick={() => trackEvent("fiskana", { source: "hero_banner" })}
       >
         <span className="launch-banner-tag font-mono">NEW</span>
         <span className="launch-banner-text">Just launched Fiskana</span>
@@ -104,8 +108,9 @@ export default function Hero() {
         }}
       >
         <p style={{ margin: 0 }}>
-          Backend-focused software engineer. I build APIs, SaaS backends, and developer
-          tools with Go and TypeScript.
+          Backend reliability in Go and TypeScript. I build APIs, message pipelines, and
+          developer tools that make failure visible instead of discovering it in
+          production.
         </p>
         <p
           style={{
@@ -118,9 +123,9 @@ export default function Hero() {
           }}
         >
           <span>Creator of</span>
-          <NameLink href="https://reqit.dev">reqit</NameLink>
+          <NameLink href="https://reqit.dev" onClick={() => trackEvent("project", { name: "reqit", source: "hero" })}>reqit</NameLink>
           <span>and</span>
-          <NameLink href="https://aegis-labx.vercel.app/" mark>
+          <NameLink href="https://aegis-labx.vercel.app/" mark onClick={() => trackEvent("project", { name: "Aegis", source: "hero" })}>
             Aegis
           </NameLink>
         </p>
@@ -140,6 +145,7 @@ export default function Hero() {
             target="_blank"
             rel="noreferrer"
             className="founder-link"
+            onClick={() => trackEvent("fiskana", { source: "founder" })}
           >
             <img src="/fiskana-icon.png" alt="" aria-hidden="true" />
             Fiskana
@@ -187,6 +193,7 @@ export default function Hero() {
           target="_blank"
           rel="noreferrer"
           className="cta-btn"
+          onClick={() => trackEvent("book_call", { source: "hero" })}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = "translate(2px, 2px)";
             e.currentTarget.style.boxShadow = "1px 1px 0 var(--text)";
@@ -198,6 +205,20 @@ export default function Hero() {
         >
           Book a call
         </a>
+        <Link
+          to="/work/evaluate"
+          className="email-link"
+          onClick={() => trackEvent("evaluate", { source: "hero" })}
+        >
+          10-minute evaluation
+        </Link>
+        <Link
+          to="/work/reqit"
+          className="email-link"
+          onClick={() => trackEvent("case_study", { slug: "reqit", source: "hero" })}
+        >
+          See reqit case study
+        </Link>
       </div>
     </section>
   );
