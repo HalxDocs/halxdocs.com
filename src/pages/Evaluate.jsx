@@ -106,6 +106,14 @@ export default function Evaluate() {
             Book a call
           </a>
           <a
+            href="/resume.pdf"
+            download
+            className="email-link"
+            onClick={() => trackEvent("resume", { source: "evaluate" })}
+          >
+            Download résumé
+          </a>
+          <a
             href="mailto:halxdocs@gmail.com"
             className="email-link"
             onClick={() => trackEvent("email_me", { source: "evaluate" })}

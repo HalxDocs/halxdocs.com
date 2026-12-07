@@ -129,6 +129,14 @@ export default function Opportunities() {
         >
           LinkedIn
         </a>
+        <a
+          href="/resume.pdf"
+          download
+          className="email-link"
+          onClick={() => trackEvent("resume", { source: "opportunities" })}
+        >
+          Download résumé
+        </a>
       </div>
 
       <div className="support-row">

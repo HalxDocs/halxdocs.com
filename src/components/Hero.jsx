@@ -212,6 +212,14 @@ export default function Hero() {
         >
           10-minute evaluation
         </Link>
+        <a
+          href="/resume.pdf"
+          download
+          className="email-link"
+          onClick={() => trackEvent("resume", { source: "hero" })}
+        >
+          Download résumé
+        </a>
         <Link
           to="/work/reqit"
           className="email-link"

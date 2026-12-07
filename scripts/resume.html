@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HalxDocs — Resume</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Geist, ui-sans-serif, system-ui, Arial, sans-serif; color: #111; margin: 0; font-size: 10px; line-height: 1.45; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 11px; margin: 14px 0 6px; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid #111; padding-bottom: 3px; }
+  h3 { font-size: 10.5px; margin: 8px 0 2px; }
+  p { margin: 0 0 4px; }
+  ul { margin: 3px 0 0; padding-left: 14px; }
+  li { margin-bottom: 3px; }
+  .head { border-bottom: 1px solid #111; padding-bottom: 8px; }
+  .sub { color: #444; font-size: 11px; margin-bottom: 4px; }
+  .meta { color: #444; font-size: 9.5px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  a { color: #111; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>HalxDocs</h1>
+    <p class="sub">Backend-focused software engineer · Go &amp; TypeScript · reliable APIs, queues, platform tooling</p>
+    <p class="meta mono">
+      halxdocs@gmail.com · https://www.halxdocs.com · github.com/HalxDocs ·
+      x.com/HalxDocs · linkedin.com/in/halx-docs-633272344
+    </p>
+    <p class="meta">Nigeria · Remote · WAT (GMT+1) · Available now</p>
+  </div>
+
+  <h2>Summary</h2>
+  <p>
+    Backend reliability in Go and TypeScript. I build APIs, message pipelines, developer
+    tools, and products that make failure visible. I care about idempotency, safe recovery,
+    deterministic testing, observability, data integrity, and shipping software that can
+    be debugged after it breaks. Founder of Fiskana; creator of reqit and Aegis.
+  </p>
+
+  <h2>Core strengths</h2>
+  <div class="grid">
+    <ul>
+      <li>Go, TypeScript, Node.js, React</li>
+      <li>REST APIs, webhooks, auth, rate limiting</li>
+      <li>Distributed systems, queues, DLQs, retry/idempotency</li>
+      <li>PostgreSQL, Redis, SQL, schema design</li>
+      <li>CI, testing, release tooling, observability</li>
+    </ul>
+    <ul>
+      <li>Platform engineering, developer experience</li>
+      <li>Message recovery, safe replay, audit trails</li>
+      <li>Git-native tooling, CLI tools, MCP/agent safety</li>
+      <li>Product engineering, validation, immutable records</li>
+      <li>Payments (Paystack, Bachs, webhooks) in products</li>
+    </ul>
+  </div>
+
+  <h2>Flagship projects</h2>
+  <h3>reqit — open-source Git-native API client (v2.6)</h3>
+  <p>
+    One Go request engine across desktop, CLI, CI runner, scheduler, load tester and MCP
+    server. Git-stored collections, auth, streaming, phase-level httptrace, redacted
+    hash-chained signed run receipts, shared fixtures, and Agent Lens MCP tool-poisoning
+    scanner. GitHub: github.com/HalxDocs/reqit · reqit.dev
+  </p>
+
+  <h3>Fiskana — Nigerian tax-compliance platform</h3>
+  <p>
+    Go/Gin + React/TypeScript + PostgreSQL + Redis. VAT invoicing with immutable invoices
+    and credit notes, Rev360 Rescue (Penalty &amp; Ledger Check, Computation Check),
+    Compliance Health Check, append-only Evidence Log, sourced tax rules, Bachs signed
+    webhooks, tenant scoping, separate customer/admin realms. Honest boundary: prepares
+    and checks; does not file to NRS; no fake IRN/QR. fiskana.africa
+  </p>
+
+  <h3>DLQ Inspector — dead-letter queue recovery CLI</h3>
+  <p>
+    Go. SQS/RabbitMQ/Kafka-oriented inspection; canonical envelopes; classification;
+    poison isolation; schemas; duplicate checks; dry-run replay; publish-before-delete;
+    rate limits; circuit breaker; per-message state; append-only audit log; idempotency
+    keys. GitHub: github.com/HalxDocs/dlq_inspector
+  </p>
+
+  <h3>Aegis — deterministic failure simulator</h3>
+  <p>
+    Go + TypeScript port; seeded virtual-time scheduler; JSONL event contract; drift
+    guard that verifies both implementations; negative fixtures; causal traces.
+  </p>
+
+  <h3>nocaeb — local mission lab for small satellites</h3>
+  <p>
+    Go + strict TypeScript viewer. Deterministic CubeSat scenarios; YAML procedures;
+    EPS/ADCS/COMM/OBC; brownout, sensor drift, comms blackout, watchdog; JSONL traces;
+    invariants; multi-seed verification; replay; eight ADRs. Pre-alpha, not flight
+    software. github.com/HalxDocs/nocaeb
+  </p>
+
+  <h3>Myshoplet · 274Lab · others</h3>
+  <p>
+    Myshoplet — commerce for Nigerian small businesses; order states, Paystack webhooks,
+    vendor scoping. 274Lab — 26-week JAMB practice; Go backend; JAMB +4/−1 scoring;
+    server-owned quiz window; shuffled papers; PWA. More shipped work on halxdocs.com.
+  </p>
+
+  <h2>Writing &amp; research</h2>
+  <ul>
+    <li>Safe dead-letter recovery; signed run receipts; one engine many doors; Go HTTP request engine; Raft; API tooling.</li>
+    <li>Agent Lens — heuristic detection of poisoned MCP tool descriptions, hidden Unicode, secret-like tokens; score penalties.</li>
+    <li>Fiskana product breakdown; case studies at halxdocs.com/work.</li>
+    <li>Early research into spacecraft software (HALX-9): CubeSats, subsystems, flight software, simulation, mission verification.</li>
+  </ul>
+
+  <h2>What I want next</h2>
+  <p>
+    Backend, platform, or software engineering roles in Go/TypeScript, especially
+    reliability, queues, APIs, infrastructure, developer tooling, observability, or
+    fintech/product engineering. Open to technical training, consulting, collaborations.
+    Remote; WAT (GMT+1). Contact: halxdocs@gmail.com · cal.com/halxdocs
+  </p>
+</body>
+</html>
