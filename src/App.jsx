@@ -8,6 +8,7 @@ import AboutMe from "./components/AboutMe";
 import LiveStats from "./components/LiveStats";
 import Currently from "./components/Currently";
 import SelectedWork from "./components/SelectedWork";
+import Testimonials from "./components/Testimonials";
 import Opportunities from "./components/Opportunities";
 import Footer from "./components/Footer";
 import Seo from "./components/Seo";
@@ -37,6 +38,7 @@ function Home() {
       <LiveStats />
       <Currently />
       <SelectedWork />
+      <Testimonials />
       <Opportunities />
     </>
   );
