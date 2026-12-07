@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "../data/caseStudies";
 import { projects } from "../data/projects";
+import { trackEvent } from "../lib/analytics";
 
 const isExternal = (url) => /^https?:\/\//.test(url);
 
@@ -37,7 +38,11 @@ function StudyRow({ study, index }) {
         </span>
         <div className="cs-index-title-wrap">
           <div className="cs-index-title-line">
-            <Link to={`/work/${study.slug}`} className="cs-index-title">
+            <Link
+              to={`/work/${study.slug}`}
+              className="cs-index-title"
+              onClick={() => trackEvent("case_study", { slug: study.slug, source: "work_index" })}
+            >
               {study.name}
             </Link>
             <span className="cs-index-status font-mono">{study.status}</span>
@@ -65,7 +70,11 @@ function StudyRow({ study, index }) {
           ))}
         </div>
 
-        <Link to={`/work/${study.slug}`} className="cs-index-link">
+        <Link
+          to={`/work/${study.slug}`}
+          className="cs-index-link"
+          onClick={() => trackEvent("case_study", { slug: study.slug, source: "work_index" })}
+        >
           Read case study
           <ArrowRight size={12} strokeWidth={1.75} aria-hidden="true" />
         </Link>

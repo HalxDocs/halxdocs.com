@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "../data/projects";
+import { trackEvent } from "../lib/analytics";
 import AllProjectsModal from "./AllProjectsModal";
 
 function domain(url) {
@@ -87,7 +88,11 @@ export default function SelectedWork() {
             <span className="work-links">
               <ProjectLink project={item} />
               {item.caseStudy && (
-                <Link to={`/work/${item.caseStudy}`} className="work-case-link">
+                <Link
+                  to={`/work/${item.caseStudy}`}
+                  className="work-case-link"
+                  onClick={() => trackEvent("case_study", { slug: item.caseStudy, source: "home" })}
+                >
                   Case study
                 </Link>
               )}
