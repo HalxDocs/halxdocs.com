@@ -128,7 +128,7 @@ export default function WhyIBuiltReqit() {
           <p style={{ marginTop: 32, fontWeight: 600, color: "var(--text)" }}>
             — HalxDocs ·{" "}
             <a
-              href="https://halxdocs.com"
+              href="https://www.halxdocs.com"
               style={{ color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3 }}
             >
               halxdocs.com
