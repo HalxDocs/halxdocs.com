@@ -2,115 +2,127 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.halxdocs.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/work</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.halxdocs.com/work/evaluate</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.halxdocs.com/work/reqit</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/work/dlq-inspector</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/work/aegis</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/work/myshoplet</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/work/274lab</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.halxdocs.com/work/fiskana</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/agent-lens-poisoned-mcp-tools</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/what-is-fiskana</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/dead-letter-queues-safe-recovery</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/signed-run-receipts</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/one-engine-many-doors</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/http-request-engine-in-go</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/two-implementations-one-truth</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/learning-raft-in-go</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/blog/why-i-built-reqit</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/api-graveyard</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.halxdocs.com/guestbook</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

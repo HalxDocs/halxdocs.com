@@ -1,5 +1,7 @@
+// Base ESLint does not mark JSX member-expression roots as used.
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useRef, useState, useMemo } from "react";
 
 const buildKeyframes = (from, steps) => {
   const keys = new Set([...Object.keys(from), ...steps.flatMap(s => Object.keys(s))]);
@@ -16,8 +18,6 @@ const BlurText = ({
   className = "",
   animateBy = "letters",
   direction = "top",
-  threshold = 0,
-  rootMargin = "0px",
   animationFrom,
   animationTo,
   easing = t => t,
@@ -25,7 +25,7 @@ const BlurText = ({
   stepDuration = 0.35
 }) => {
   const elements = animateBy === "words" ? text.split(" ") : text.split("");
-  const [inView, setInView] = useState(true); // 👈 force animation on load
+  const [inView] = useState(true); // force animation on load
   const ref = useRef(null);
 
   const defaultFrom = useMemo(

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 
 const stack = [
   { label: "Backend", items: ["NestJS", "Node.js", "TypeScript", "Go", "Express"] },

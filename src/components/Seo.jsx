@@ -29,6 +29,7 @@ export default function Seo() {
   useEffect(() => {
     const meta = getRouteMeta(pathname);
     const url = `${SITE_URL}${meta.path}`;
+    const image = meta.image ?? DEFAULT_IMAGE;
 
     document.title = meta.title;
 
@@ -37,12 +38,12 @@ export default function Seo() {
     setMeta("property", "og:description", meta.description);
     setMeta("property", "og:url", url);
     setMeta("property", "og:type", meta.type);
-    setMeta("property", "og:image", DEFAULT_IMAGE);
+    setMeta("property", "og:image", image);
     setMeta("property", "og:site_name", SITE_NAME);
     setMeta("name", "twitter:title", meta.title);
     setMeta("name", "twitter:description", meta.description);
     setMeta("name", "twitter:url", url);
-    setMeta("name", "twitter:image", DEFAULT_IMAGE);
+    setMeta("name", "twitter:image", image);
     setMeta("name", "author", AUTHOR);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');

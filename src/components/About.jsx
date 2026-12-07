@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { FaXTwitter, FaGithub, FaLinkedin, FaMedium, FaNpm } from "react-icons/fa6";
 
 const socialLinks = [

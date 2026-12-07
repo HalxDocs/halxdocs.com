@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { memo, useState } from "react";
 
 const services = [

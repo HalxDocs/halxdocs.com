@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 
 const P_W = 16, P_H = 20, P_LEFT = 20;
@@ -19,26 +19,26 @@ function RunnerGame() {
   const playRef = useRef("idle");
   const wRef = useRef(400);
 
-  const reset = () => {
+  const reset = useCallback(() => {
     gRef.current = { y: 0, vy: 0, obs: [], score: 0, frame: 0, alive: true };
     playRef.current = "playing";
     setPlayerBottom(GROUND);
     setObstacles([]);
     setScore(0);
     setPlayState("playing");
-  };
+  }, []);
 
-  const handleJump = () => {
-    if (playRef.current === "idle") { reset(); jumpNow(); return; }
-    if (playRef.current !== "playing") return;
-    jumpNow();
-  };
-
-  const jumpNow = () => {
+  const jumpNow = useCallback(() => {
     const g = gRef.current;
     if (!g || g.y > 3) return;
     g.vy = 6;
-  };
+  }, []);
+
+  const handleJump = useCallback(() => {
+    if (playRef.current === "idle") { reset(); jumpNow(); return; }
+    if (playRef.current !== "playing") return;
+    jumpNow();
+  }, [jumpNow, reset]);
 
   // space bar support
   useEffect(() => {
@@ -47,7 +47,7 @@ function RunnerGame() {
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, []);
+  }, [handleJump]);
 
   // measure container width
   useEffect(() => {
@@ -110,7 +110,7 @@ function RunnerGame() {
         setScore(final);
         setBest((b) => {
           const nb = Math.max(b, final);
-          try { sessionStorage.setItem("run", nb.toString()); } catch {}
+          try { sessionStorage.setItem("run", nb.toString()); } catch { /* session storage unavailable */ }
           return nb;
         });
         setPlayState("over");

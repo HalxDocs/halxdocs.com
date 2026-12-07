@@ -117,12 +117,31 @@ function articleSchema(meta, kind) {
   };
 }
 
+function ogImageForPath(path) {
+  if (path === "/") return `${SITE_URL}/og-image.png`;
+  if (path === "/work") return `${SITE_URL}/og/work.png`;
+  if (path === "/work/evaluate") return `${SITE_URL}/og/evaluate.png`;
+  if (path.startsWith("/work/")) {
+    const slug = path.split("/")[2];
+    return `${SITE_URL}/og/work-${slug}.png`;
+  }
+  if (path === "/blog") return `${SITE_URL}/og/blog.png`;
+  if (path.startsWith("/blog/")) {
+    const slug = path.split("/").pop();
+    return `${SITE_URL}/og/blog-${slug}.png`;
+  }
+  if (path === "/api-graveyard") return `${SITE_URL}/og/api-graveyard.png`;
+  if (path === "/guestbook") return `${SITE_URL}/og/guestbook.png`;
+  return DEFAULT_IMAGE;
+}
+
 function base(path, title, description, extra = {}) {
   return {
     path,
     title,
     description,
     type: "website",
+    image: ogImageForPath(path),
     schema: [webPageSchema({ path, title, description })],
     ...extra,
   };
