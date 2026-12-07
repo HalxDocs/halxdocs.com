@@ -122,7 +122,15 @@ export function getRouteMeta(pathname) {
     return base(
       "/work",
       "Engineering case studies — HalxDocs",
-      "Five engineering case studies: reqit, DLQ Inspector, Aegis, Myshoplet and 274Lab. Architecture, decisions, trade-offs, what broke and what changed."
+      "Six engineering case studies: reqit, Fiskana, DLQ Inspector, Aegis, Myshoplet and 274Lab. Architecture, decisions, trade-offs, what broke and what changed."
+    );
+  }
+
+  if (path === "/work/evaluate") {
+    return base(
+      path,
+      "10-minute evaluation — HalxDocs",
+      "Evaluate my engineering work in ten minutes. One repo, what to inspect, backend vs founder proof, and what I would build in 30 days."
     );
   }
 

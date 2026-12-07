@@ -13,6 +13,7 @@ import Footer from "./components/Footer";
 import Seo from "./components/Seo";
 
 import Work from "./pages/Work";
+import Evaluate from "./pages/Evaluate";
 import CaseStudy from "./pages/CaseStudy";
 import Blog from "./pages/Blog";
 import Guestbook from "./pages/Guestbook";
@@ -58,6 +59,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/work/evaluate" element={<Evaluate />} />
         <Route path="/work/:slug" element={<CaseStudy />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/guestbook" element={<Guestbook />} />
