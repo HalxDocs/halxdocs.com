@@ -37,8 +37,8 @@ function Home() {
       <Hero />
       <AboutMe />
       <LiveStats />
-      <Currently />
       <SelectedWork />
+      <Currently />
       <Testimonials />
       <Opportunities />
     </>
