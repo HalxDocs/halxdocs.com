@@ -128,6 +128,8 @@ function ogImageForPath(path) {
   if (path === "/blog") return `${SITE_URL}/og/blog.png`;
   if (path.startsWith("/blog/")) {
     const slug = path.split("/").pop();
+    const post = posts.find((item) => item.slug === path);
+    if (post?.coverImage) return `${SITE_URL}${post.coverImage}`;
     return `${SITE_URL}/og/blog-${slug}.png`;
   }
   if (path === "/api-graveyard") return `${SITE_URL}/og/api-graveyard.png`;
@@ -142,6 +144,8 @@ function base(path, title, description, extra = {}) {
     description,
     type: "website",
     image: ogImageForPath(path),
+    imageWidth: 1200,
+    imageHeight: 630,
     schema: [webPageSchema({ path, title, description })],
     ...extra,
   };
@@ -206,7 +210,11 @@ export function getRouteMeta(pathname) {
         path,
         `${post.title} — HalxDocs`,
         post.excerpt,
-        { schema: [webPageSchema({ path, title: post.title, description: post.excerpt }), articleSchema({ path, title: post.title, description: post.excerpt, dateISO: post.dateISO }, "BlogPosting")] }
+        {
+          schema: [webPageSchema({ path, title: post.title, description: post.excerpt }), articleSchema({ path, title: post.title, description: post.excerpt, dateISO: post.dateISO }, "BlogPosting")],
+          imageWidth: post.coverImage ? 1600 : 1200,
+          imageHeight: post.coverImage ? 900 : 630,
+        }
       );
     }
   }

@@ -1910,3 +1910,90 @@ button {
     padding: 9px 10px;
   }
 }
+
+/* ─── Blog cover + immutable-ledger article ─── */
+.post-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0 0 12px;
+}
+
+.immutable-figure {
+  margin: 24px 0 30px;
+}
+
+.immutable-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.immutable-figure figcaption {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.immutable-callout {
+  margin: 24px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--text);
+  background: var(--surface);
+}
+
+.immutable-callout-title {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.immutable-callout-body {
+  color: var(--text-muted);
+}
+
+.immutable-callout.warn {
+  border-left-style: dashed;
+}
+
+.immutable-callout.success {
+  border-left-style: solid;
+}
+
+.immutable-list {
+  margin: 12px 0 24px;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+.immutable-list li {
+  margin-bottom: 9px;
+  padding-left: 3px;
+}
+
+.immutable-ordered {
+  list-style: decimal;
+}
+
+.immutable-list:not(.immutable-ordered) {
+  list-style: disc;
+}
+
+.immutable-post em {
+  color: var(--text);
+}
+
+.immutable-post code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

@@ -39,6 +39,8 @@ export default function Seo() {
     setMeta("property", "og:url", url);
     setMeta("property", "og:type", meta.type);
     setMeta("property", "og:image", image);
+    setMeta("property", "og:image:width", String(meta.imageWidth ?? 1200));
+    setMeta("property", "og:image:height", String(meta.imageHeight ?? 630));
     setMeta("property", "og:site_name", SITE_NAME);
     setMeta("name", "twitter:title", meta.title);
     setMeta("name", "twitter:description", meta.description);

@@ -117,6 +117,15 @@ export default function Blog() {
         {posts.map((post) => (
           <div className="post-row" key={post.slug}>
             <Link to={post.slug} className="post-link">
+              {post.coverImage && (
+                <img
+                  src={post.coverImage}
+                  alt=""
+                  className="post-cover"
+                  loading="lazy"
+                />
+              )}
+
               <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 5 }}>
                 <span
                   className="font-mono"
