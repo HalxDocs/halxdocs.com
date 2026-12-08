@@ -2,43 +2,6 @@ import { Link } from "react-router-dom";
 import LikeButton from "../components/LikeButton";
 import { posts } from "../data/posts";
 
-const paths = [
-  {
-    title: "Fiskana",
-    note: "The Nigerian VAT and Rev360 product I'm building, in plain terms.",
-    posts: [
-      { label: "What Fiskana is", to: "/blog/what-is-fiskana" },
-    ],
-  },
-  {
-    title: "New to distributed systems",
-    note: "Start here if consensus and at-least-once still feel abstract.",
-    posts: [
-      { label: "Learning Raft in Go", to: "/blog/learning-raft-in-go" },
-      { label: "Dead-letter queues", to: "/blog/dead-letter-queues-safe-recovery" },
-    ],
-  },
-  {
-    title: "Inside reqit",
-    note: "How one Go package ended up behind everything reqit does.",
-    posts: [
-      { label: "Why I built reqit", to: "/blog/why-i-built-reqit" },
-      { label: "The HTTP engine", to: "/blog/http-request-engine-in-go" },
-      { label: "One engine, many doors", to: "/blog/one-engine-many-doors" },
-      { label: "Signed run receipts", to: "/blog/signed-run-receipts" },
-    ],
-  },
-  {
-    title: "Production judgment",
-    note: "Failure stories, and what I'd do differently.",
-    posts: [
-      { label: "Two implementations, one truth", to: "/blog/two-implementations-one-truth" },
-      { label: "Safe DLQ recovery", to: "/blog/dead-letter-queues-safe-recovery" },
-      { label: "Verifiable run receipts", to: "/blog/signed-run-receipts" },
-    ],
-  },
-];
-
 export default function Blog() {
   return (
     <section
@@ -76,37 +39,6 @@ export default function Blog() {
       >
         Things I&apos;ve had to figure out while building. Mostly from bugs, outages, and code I had to maintain.
       </p>
-
-      <div className="reading-paths">
-        <div className="reading-paths-head">
-          <p className="label">Reading paths</p>
-          <Link to="/work" className="reading-work-link">
-            Case studies
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        {paths.map((path, index) => (
-          <div key={path.title} className="reading-path">
-            <span className="reading-path-num font-mono">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div className="reading-path-body">
-              <div className="reading-path-title-line">
-                <h2>{path.title}</h2>
-                <span className="reading-path-note">{path.note}</span>
-              </div>
-              <div className="reading-path-links">
-                {path.posts.map((post) => (
-                  <Link key={post.to + post.label} to={post.to}>
-                    {post.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
 
       <div className="blog-list-head">
         <p className="label">All writing</p>
