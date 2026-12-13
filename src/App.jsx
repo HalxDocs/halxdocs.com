@@ -28,6 +28,7 @@ import DeadLetterQueues from "./pages/blog/DeadLetterQueues";
 import WhatIsFiskana from "./pages/blog/WhatIsFiskana";
 import ImmutableLedger from "./pages/blog/ImmutableLedger";
 import AgentLens from "./pages/blog/AgentLens";
+import ScanBeforeYouRun from "./pages/blog/ScanBeforeYouRun";
 import Graveyard from "./pages/Graveyard";
 import NotFound from "./pages/NotFound";
 
@@ -76,6 +77,7 @@ export default function App() {
         <Route path="/blog/what-is-fiskana" element={<WhatIsFiskana />} />
         <Route path="/blog/immutable-invoices-credit-note-correction-ledger" element={<ImmutableLedger />} />
         <Route path="/blog/agent-lens-poisoned-mcp-tools" element={<AgentLens />} />
+        <Route path="/blog/scan-before-you-run-pkgv" element={<ScanBeforeYouRun />} />
         <Route path="/api-graveyard" element={<Graveyard />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

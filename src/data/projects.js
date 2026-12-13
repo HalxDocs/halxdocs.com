@@ -24,6 +24,16 @@ export const projects = [
     caseStudy: "reqit",
   },
   {
+    title: "pkgV",
+    description:
+      "A read-only scanner in Go for repos, npm projects, AI tool configs and your whole machine. It flags leaked secrets, curl|bash payloads, typosquatted packages and suspicious MCP servers — without executing any of it.",
+    github: "https://github.com/HalxDocs/pkgV",
+    category: "tools",
+    featured: true,
+    stack: ["Go", "Cobra", "YAML rules", "SARIF", "CycloneDX"],
+    caseStudy: "pkgv",
+  },
+  {
     title: "Aegis",
     description:
       "A deterministic failure simulator in Go, with a TypeScript port and a drift guard that checks both still describe the same world.",

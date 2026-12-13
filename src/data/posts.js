@@ -1,6 +1,15 @@
 // Blog index data. Shared by the blog page and per-route SEO metadata.
 export const posts = [
   {
+    slug: "/blog/scan-before-you-run-pkgv",
+    title: "Scan before you run: what pkgV checks, and what it cannot",
+    date: "December 2026",
+    dateISO: "2026-12-13",
+    excerpt:
+      "npm install runs code before you read it, deleted secrets still live in git history, and MCP configs can hand an agent your shell. pkgV scans all of it read-only in Go. Here is how it works, what I verified by running it, and where it stops.",
+    tag: "Security",
+  },
+  {
     slug: "/blog/immutable-invoices-credit-note-correction-ledger",
     title: "Correct a mistake without rewriting history: immutable invoices and credit notes",
     date: "December 2026",

@@ -131,6 +131,134 @@ export const caseStudies = [
     ],
   },
   {
+    slug: "pkgv",
+    name: "pkgV",
+    kicker: "Scan first. Run nothing.",
+    category: "Security tooling",
+    year: "2026",
+    status: "Shipping · v1.0.1",
+    live: null,
+    github: "https://github.com/HalxDocs/pkgV",
+    summary:
+      "A read-only scanner in Go for repos, npm projects, AI tool configs and your whole machine. It flags leaked secrets, curl|bash payloads, typosquatted packages and suspicious MCP servers — without executing any of it.",
+    role: "Solo engineer. Scanners, rule engine, CLI, binary and archive inspection, releases.",
+    duration: "2026",
+    stack: ["Go", "Cobra", "YAML rules", "SARIF", "CycloneDX", "bubblewrap"],
+    metrics: [
+      { value: "136", label: "built-in rules" },
+      { value: "6", label: "scanners" },
+      { value: "40+", label: "languages recognised" },
+    ],
+    problem: [
+      "After a compromise scare on my own GitHub account, I stopped trusting the gap between reading code and running it. npm install executes postinstall scripts before you have read them. A deleted secret still lives in git history. An MCP server config can hand an AI agent shell access and a permission flag nobody reviewed. None of that shows up when you skim a README.",
+      "pkgV exists for that gap. Point it at a repo, a home directory, or the whole machine and it reports what is suspicious without running any of it. The scanner only reads files; the one exception is detonate, an explicitly invoked sandbox that runs a command inside bubblewrap with the network off.",
+    ],
+    constraints: [
+      "Read-only by default. No install scripts, no MCP servers, no project code executed.",
+      "Rules are data (YAML regex/glob), never executable code. A user rule can override a built-in by ID.",
+      "Secrets are redacted in output unless --show-secrets is passed. Reports and quarantine vaults are written 0600.",
+      "Bounded work everywhere: file-size caps, archive entry/nesting limits, parallel workers, Ctrl+C cancellation.",
+      "CI-usable: exit 0/1/2, --fail-on thresholds, SARIF and CycloneDX output, baselines for new-findings-only gates.",
+    ],
+    architecture: {
+      caption:
+        "Six scanners feed one report. Rules are matched by a keyword prefilter, findings are fingerprinted, then filtered, scored and written in the chosen format.",
+      layers: [
+        {
+          label: "Scanners",
+          nodes: ["repo", "npm", "deps", "tools", "history", "system"],
+        },
+        {
+          label: "Engine",
+          nodes: ["136 YAML rules", "Aho-Corasick prefilter", "Entropy gates", "Decode-and-rescan"],
+        },
+        {
+          label: "Parsers",
+          nodes: ["Lockfile reconciliation", "MCP/IDE config", "Binary magic + strings", "In-memory archives"],
+        },
+        {
+          label: "Report",
+          nodes: ["Fingerprints", "Risk score + capabilities", "SARIF / CycloneDX / JSON", "Baseline filter"],
+        },
+      ],
+      note:
+        "Scan pipeline: roots → config (file < env < flags) → rules → scanners → optional OSV lookup → dedup and severity floor → baseline filter → finalize → output. A finding means review this, not you are compromised.",
+    },
+    decisions: [
+      {
+        title: "Rules as data, not code",
+        body:
+          "Detection is declarative YAML: regex, literal, or path rules with keywords, entropy and length gates. The engine gates each file through an Aho-Corasick keyword automaton, so most rules cost almost nothing on files they cannot match.",
+        tradeoff:
+          "Pattern matching misses heavily obfuscated or novel attacks, and legitimate security tooling false-positives. I would rather have a reviewable rule corpus than a black box.",
+      },
+      {
+        title: "Parse structure where regex lies",
+        body:
+          "npm lifecycle scripts, lockfile drift, typosquats (lndash vs lodash), MCP configs with npx -y or --dangerously-skip-permissions, and prompt injection in AGENTS.md files are parsed, not grepped. Binaries get magic bytes, strings, entropy and capability combinations; archives are inspected in memory, never extracted to disk.",
+        tradeoff:
+          "More code per ecosystem, and the typosquat list is a small built-in set with edit-distance checks, not a live registry database.",
+      },
+      {
+        title: "History is a scan target",
+        body:
+          "The history scanner walks every git blob via rev-list/cat-file and attributes findings as path@commit. Deleting a leaked key from HEAD does nothing for the commit that still contains it, and the report says so plainly.",
+        tradeoff:
+          "Entropy rules flag go.sum hashes as secret candidates. In my own repo the history scan reports the malicious test fixtures on purpose. Noise is the price of remembering.",
+      },
+      {
+        title: "Decode, then rescan",
+        body:
+          "Long base64/hex blobs and single-byte-XOR text in suspicious contexts are decoded in memory and re-scanned, depth 2 maximum, under virtual paths like file!decoded:b64. A curl|bash payload hiding in base64 surfaces as a finding instead of a shrug.",
+        tradeoff:
+          "Multi-layer or custom encodings still evade it. The depth cap is explicit so nobody mistakes bounded decoding for sandbox analysis.",
+      },
+      {
+        title: "Detonate is opt-in and contained",
+        body:
+          "pkgv detonate copies a tree, runs your command in bubblewrap (PID namespace, network off by default, strace capture), then diffs the tree and rule-scans everything dropped. pkgv quarantine moves files into a hash-verified vault and refuses system paths without --force-system.",
+        tradeoff:
+          "Contained code can still read the host view inside the sandbox, and dropped files stay hostile. Detonate is a lens, not a safety guarantee.",
+      },
+    ],
+    challenges: [
+      {
+        title: "The scanner flags itself",
+        problem:
+          "pkgV's own repo contains the danger strings it detects: rule YAML, scanner source, and deliberately evil test fixtures. A naive self-scan is all criticals.",
+        solution:
+          "A dogfood .pkgv.yaml ignores detector sources, fixtures, tests, docs and go.sum, with a comment saying exactly why. CI runs the same scan with a critical gate, and fixture smoke tests run from /tmp so the repo config cannot filter them.",
+      },
+      {
+        title: "11 findings in my own CI",
+        problem:
+          "Dogfooding flagged every GitHub Action in my workflows as unpinned (actions/checkout@v4 instead of a SHA), plus a remote MCP server in my home config.",
+        solution:
+          "That is the scanner working as intended. The gaps are written down as hardening work: pin actions by SHA, and verify checksums in the install script. A security tool that cannot report on itself is marketing.",
+      },
+      {
+        title: "False positives in history",
+        problem:
+          "Scanning all git blobs flagged 88 criticals in my own repo, mostly the evil fixtures and detector strings committed on purpose, plus entropy hits on go.sum hashes.",
+        solution:
+          "Baselines accept known fingerprints so CI fails only on new findings. The lesson travels: treat history findings as a rotation list, not a verdict, and rotate anything real.",
+      },
+    ],
+    outcome: [
+      "pkgV v1.0.1 ships as a single Go binary: prebuilt release binaries, go install, and a multi-arch Docker image. go test ./... and go vet pass, and the README demo output reproduces exactly — a curl|bash payload and an AWS key (redacted) as criticals, a malicious postinstall and a lndash typosquat as highs, nothing executed.",
+      "The honest summary: pkgV is a fast static scanner, not antivirus or an EDR. It cannot see runtime behaviour, custom encodings, or zero-days. What it can do is make the pre-run review a habit instead of a hope.",
+    ],
+    next: [
+      "Verify release checksums (and sign binaries) in the install script instead of trusting HTTPS alone.",
+      "Pin GitHub Actions by SHA in my own workflows, as the scanner keeps reminding me.",
+      "Graph yarn/pnpm lockfiles; today the dependency graph covers npm, Cargo and Composer.",
+    ],
+    related: [
+      { label: "Scan before you run: building pkgV", to: "/blog/scan-before-you-run-pkgv" },
+      { label: "Detecting Poisoned MCP Tool Descriptions", to: "/blog/agent-lens-poisoned-mcp-tools" },
+    ],
+  },
+  {
     slug: "dlq-inspector",
     name: "DLQ Inspector",
     kicker: "Recovery you can audit",
