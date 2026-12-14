@@ -1,6 +1,15 @@
 // Blog index data. Shared by the blog page and per-route SEO metadata.
 export const posts = [
   {
+    slug: "/blog/pkgv-deep-research-phones",
+    title: "Delete is a lie: pkgV deep research, git history, and scanning from your phone",
+    date: "December 2026",
+    dateISO: "2026-12-14",
+    excerpt:
+      "The secret you removed still lives in git history, the payload is hiding under ROT13, and your phone can now run the scanner. pkgV deep research decodes second-stage payloads, catches disguised and look-alike files, flags binaries buried in history, and runs natively on Android or entirely in a phone browser — without ever executing the code it checks.",
+    tag: "Security",
+  },
+  {
     slug: "/blog/scan-before-you-run-pkgv",
     title: "Scan before you run: what pkgV checks, and what it cannot",
     date: "December 2026",
