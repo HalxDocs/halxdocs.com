@@ -8,15 +8,7 @@ export const posts = [
     excerpt:
       "The secret you removed still lives in git history, the payload is hiding under ROT13, and your phone can now run the scanner. pkgV deep research decodes second-stage payloads, catches disguised and look-alike files, flags binaries buried in history, and runs natively on Android or entirely in a phone browser — without ever executing the code it checks.",
     tag: "Security",
-  },
-  {
-    slug: "/blog/scan-before-you-run-pkgv",
-    title: "Scan before you run: what pkgV checks, and what it cannot",
-    date: "December 2026",
-    dateISO: "2026-12-13",
-    excerpt:
-      "npm install runs code before you read it, deleted secrets still live in git history, and MCP configs can hand an agent your shell. pkgV scans all of it read-only in Go. Here is how it works, what I verified by running it, and where it stops.",
-    tag: "Security",
+    coverImage: "/blog/pkgv-deep-cover.png",
   },
   {
     slug: "/blog/immutable-invoices-credit-note-correction-ledger",

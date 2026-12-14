@@ -254,7 +254,7 @@ export const caseStudies = [
       "Graph yarn/pnpm lockfiles; today the dependency graph covers npm, Cargo and Composer.",
     ],
     related: [
-      { label: "Scan before you run: building pkgV", to: "/blog/scan-before-you-run-pkgv" },
+      { label: "Delete is a lie: pkgV deep research and phones", to: "/blog/pkgv-deep-research-phones" },
       { label: "Detecting Poisoned MCP Tool Descriptions", to: "/blog/agent-lens-poisoned-mcp-tools" },
     ],
   },

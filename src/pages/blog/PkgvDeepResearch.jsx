@@ -72,11 +72,10 @@ export default function PkgvDeepResearch() {
             with one command, and it never executes project code to do it.
           </P>
           <P>
-            The earlier post,{" "}
-            <Link to="/blog/scan-before-you-run-pkgv">Scan before you run</Link>, covers
-            the core engine: 136 declarative YAML rules, six scanners, structured
-            lockfile checks, and baselines. This post is about everything added since:
-            the deep-research layer and running pkgV from your phone.
+            The core engine underneath is 144 declarative YAML rules across six
+            scanners, with structured lockfile checks and baselines. This post is
+            about the layer on top of that: deep research, and running pkgV from
+            your phone.
           </P>
 
           <H2 id="what">1. What pkgV is</H2>
@@ -306,10 +305,9 @@ docker run --rm -v "$PWD:/work" ghcr.io/halxdocs/pkgv:v1.0.3 scan /work`}</CodeB
               github.com/HalxDocs/pkgV
             </a>{" "}
             — the full documentation (CLI reference, architecture, scanner guides,
-            roadmap) is in the repo, the earlier{" "}
-            <Link to="/blog/scan-before-you-run-pkgv">“Scan before you run” post</Link>{" "}
-            covers the core engine in depth, and the{" "}
-            <Link to="/work/pkgv">pkgV case study</Link> covers the design trade-offs.
+            roadmap) is in the repo, and the{" "}
+            <Link to="/work/pkgv">pkgV case study</Link> covers the design trade-offs
+            of the core engine in depth.
           </P>
           <P>
             Run the deep scan on something you own. If it finds a file you don’t

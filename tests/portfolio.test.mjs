@@ -72,13 +72,15 @@ test("Fiskana is connected", () => {
 test("pkgV is connected", () => {
   assert.ok(caseStudies.some((study) => study.slug === "pkgv"));
   const pkgv = caseStudies.find((study) => study.slug === "pkgv");
-  assert.ok(pkgv.related.some((item) => item.to === "/blog/scan-before-you-run-pkgv"));
+  assert.ok(pkgv.related.some((item) => item.to === "/blog/pkgv-deep-research-phones"));
   const projects = readFileSync(join(root, "src/data/projects.js"), "utf8");
   assert.ok(projects.includes('caseStudy: "pkgv"'));
   assert.ok(projects.includes("https://github.com/HalxDocs/pkgV"));
-  assert.ok(posts.some((post) => post.slug === "/blog/scan-before-you-run-pkgv"));
+  assert.ok(posts.some((post) => post.slug === "/blog/pkgv-deep-research-phones"));
+  assert.ok(!posts.some((post) => post.slug === "/blog/scan-before-you-run-pkgv"));
   const app = readFileSync(join(root, "src/App.jsx"), "utf8");
-  assert.ok(app.includes('path="/blog/scan-before-you-run-pkgv"'));
+  assert.ok(app.includes('path="/blog/pkgv-deep-research-phones"'));
+  assert.ok(!app.includes('path="/blog/scan-before-you-run-pkgv"'));
 });
 
 test("reqit links Agent Lens", () => {
