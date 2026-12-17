@@ -83,6 +83,17 @@ test("pkgV is connected", () => {
   assert.ok(!app.includes('path="/blog/scan-before-you-run-pkgv"'));
 });
 
+test("Halx Engineering Skills is connected", () => {
+  assert.ok(caseStudies.some((study) => study.slug === "engineering-skills"));
+  const projectsSrc = readFileSync(join(root, "src/data/projects.js"), "utf8");
+  assert.ok(projectsSrc.includes('caseStudy: "engineering-skills"'));
+  assert.ok(projectsSrc.includes("https://github.com/HalxDocs/my-engineering-skills"));
+  const order = ["Fiskana", "reqit", "pkgV", "DLQ Inspector", "Halx Engineering Skills", "Aegis"];
+  const positions = order.map((title) => projectsSrc.indexOf(`title: "${title}"`));
+  assert.ok(positions.every((pos) => pos >= 0), "missing a featured project title");
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, "featured order changed");
+});
+
 test("reqit links Agent Lens", () => {
   const reqit = caseStudies.find((study) => study.slug === "reqit");
   assert.ok(reqit.related.some((item) => item.to === "/blog/agent-lens-poisoned-mcp-tools"));

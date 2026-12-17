@@ -386,6 +386,127 @@ export const caseStudies = [
     ],
   },
   {
+    slug: "engineering-skills",
+    name: "Halx Engineering Skills",
+    kicker: "118 skills an agent loads on demand, not all at once",
+    category: "Agent tooling",
+    year: "2026",
+    status: "Shipping · v0.2.0",
+    live: null,
+    github: "https://github.com/HalxDocs/my-engineering-skills",
+    summary:
+      "A library of 118 portable Agent Skills in Markdown — distributed systems, backend, databases, security, AI-agent engineering — validated by Python tooling, with a generated registry and CI gates. For OpenCode, Hermes, and any skills-compatible agent.",
+    role: "Solo engineer. Skill content, validator, registry/catalogue generators, installer, CI.",
+    duration: "2026",
+    stack: ["Markdown", "Python", "JSON Schema", "GitHub Actions", "Agent Skills"],
+    metrics: [
+      { value: "118", label: "skills" },
+      { value: "19", label: "domains" },
+      { value: "165k", label: "words of skill content" },
+    ],
+    problem: [
+      "AI coding agents default to generic advice unless you hand them something specific. Prompt packs answer that, and then rot: nobody validates them, the catalogue drifts from the files, and half the entries are the same prompt reworded. I wanted skills I could treat like production documentation — reviewed, structured, and checked by a machine before a human trusts them.",
+      "Halx Engineering Skills is that library: portable SKILL.md files across 19 domains (14 distributed-systems skills, 20 playbooks, backend, databases, security, and more), each with frontmatter metadata and references, plus the tooling that keeps the whole tree honest.",
+    ],
+    constraints: [
+      "Portable Agent Skills format, not tied to one agent. OpenCode and Hermes are primary and documented; other skills-compatible agents are secondary, and plain Markdown works anywhere.",
+      "The registry and catalogue are generated from validated skill files. Hand-editing a generated file is out of bounds; CI checks with --check.",
+      "No invented benchmarks, citations, endorsements, adoption statistics, or compliance claims. A skill is not a certification.",
+      "The installer never overwrites existing skills without --force, records what it owns in a manifest, and uninstalls only its own files.",
+      "Validation warnings stay visible. Necessary, not sufficient: human technical review still decides.",
+    ],
+    architecture: {
+      caption:
+        "Write skills once in Markdown. Everything downstream — validation, registry, catalogue, install — is derived and checked.",
+      layers: [
+        {
+          label: "Skills",
+          nodes: ["118 SKILL.md files", "19 domains", "Playbooks (20)", "References + checklists"],
+        },
+        {
+          label: "Tooling",
+          nodes: ["validate.py", "build_registry.py", "generate_catalog.py", "install.sh"],
+        },
+        {
+          label: "Generated",
+          nodes: ["registry/skills.json", "Skill catalogue", "Clean-check in CI"],
+        },
+        {
+          label: "Gates",
+          nodes: ["JSON Schemas", "Link checking", "Security heuristics", "Unit tests (31)"],
+        },
+      ],
+      note:
+        "The agent sees each skill's name and description, then loads the matching skill on demand. The library is 118 files; the context cost per task is one.",
+    },
+    decisions: [
+      {
+        title: "Markdown with a contract",
+        body:
+          "Each skill is SKILL.md with YAML frontmatter (name, description, tags, version, maturity, references) validated against JSON Schemas, plus adjacent reference files where depth earns it. Plain enough to read in any editor, structured enough to validate by machine.",
+        tradeoff:
+          "Frontmatter discipline on every file. One missing description and the skill is invisible to agent discovery, which the validator treats as an error, not a warning.",
+      },
+      {
+        title: "Generate what humans would drift",
+        body:
+          "registry/skills.json and the catalogue are built from the validated skill tree by scripts, and CI re-runs the generators with --check. The catalogue in the README cannot silently lag the files, because the build fails when it does.",
+        tradeoff:
+          "Generator bugs become catalogue bugs. The 31 unit tests exist mostly to keep the derivation boring and predictable.",
+      },
+      {
+        title: "Treat downloaded skills as code",
+        body:
+          "A skill is instructions an agent executes, so the validator scans skill text with security heuristics, and the installer is conservative: preview with --dry-run, install a subset by name, never overwrite without --force, uninstall only manifest-owned files.",
+        tradeoff:
+          "The scanner flags my own teaching content — the prompt-injection-defense skill warns on itself, linux-systems warns on its cautionary examples. Those warnings are kept visible rather than tuned away.",
+      },
+      {
+        title: "Progressive disclosure over dumping context",
+        body:
+          "Skills are discovered by name and description and loaded only when the task matches. There is a force-load path (\"use the code-review skill on this PR\") for when the agent guesses wrong.",
+        tradeoff:
+          "Discovery quality depends on how well each description states its trigger conditions. Writing descriptions became most of the editing work.",
+      },
+    ],
+    challenges: [
+      {
+        title: "The validator argues with its own lessons",
+        problem:
+          "The security pass reported 11 warnings on a clean run, including prompt-injection phrases inside the prompt-injection-defense skill and a remote-script example in linux-systems. Suppressing them would teach the validator to look away.",
+        solution:
+          "Warnings stay as review prompts with locations. The summary is honest: 118 skills, 0 errors, 11 warnings, PASSED (with warnings). Zero errors is the gate; warnings are the part a human still reads.",
+      },
+      {
+        title: "Thin domains are visible by design",
+        problem:
+          "Observability and technical-writing have one skill each while playbooks have twenty. A generated catalogue makes the gaps impossible to hide, which is either a feature or an embarrassment depending on the day.",
+        solution:
+          "That visibility is the point. The catalogue is the roadmap: thin domains are where the next skills earn their keep instead of a 21st playbook nobody asked for.",
+      },
+      {
+        title: "Installer safety",
+        problem:
+          "A skills installer that clobbers a user's existing agent setup would destroy trust faster than any bad skill. Overwrite and uninstall semantics are where tools like this do damage.",
+        solution:
+          "Manifest-owned files only, no overwrite without --force, subset installs, and a dry-run. The installer can also be skipped entirely by pointing the agent at the checkout.",
+      },
+    ],
+    outcome: [
+      "v0.2.0 ships 118 skills across 19 domains (about 165k words), with validation passing at 0 errors, 31 unit tests green, and CI covering validation, links, security and releases. It installs into OpenCode and Hermes today and stays portable Markdown for everything else.",
+      "The uncomfortable truth the validator keeps repeating: structural checks prove a skill is well-formed, not that it is right. Review dates, maturity labels and references exist so a reader can judge that part themselves.",
+    ],
+    next: [
+      "Deepen the one-skill domains (observability, technical writing) before adding more playbooks.",
+      "Test discovery against more Agent Skills-compatible agents and record what actually loads.",
+      "Keep the commit-per-change discipline: the roadmap ambition is volume with review, not volume instead of it.",
+    ],
+    related: [
+      { label: "Detecting Poisoned MCP Tool Descriptions", to: "/blog/agent-lens-poisoned-mcp-tools" },
+      { label: "Scan before you run: what pkgV checks, and what it cannot", to: "/blog/scan-before-you-run-pkgv" },
+    ],
+  },
+  {
     slug: "aegis",
     name: "Aegis",
     kicker: "Two implementations, one truth",

@@ -170,7 +170,7 @@ export function getRouteMeta(pathname) {
     return base(
       "/work",
       "Engineering case studies — HalxDocs",
-      "Seven engineering case studies: Fiskana, reqit, pkgV, DLQ Inspector, Aegis, Myshoplet and 274Lab. Architecture, decisions, trade-offs, what broke and what changed."
+      "Eight engineering case studies: Fiskana, reqit, pkgV, DLQ Inspector, Halx Engineering Skills, Aegis, Myshoplet and 274Lab. Architecture, decisions, trade-offs, what broke and what changed."
     );
   }
 

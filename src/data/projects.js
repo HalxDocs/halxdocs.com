@@ -34,6 +34,26 @@ export const projects = [
     caseStudy: "pkgv",
   },
   {
+    title: "DLQ Inspector",
+    description:
+      "A CLI for dead-letter queues. Inspect what failed, group it, dry-run the replay, and recover without turning duplicates into a second outage.",
+    github: "https://github.com/HalxDocs/dlq_inspector",
+    category: "tools",
+    featured: true,
+    stack: ["Go", "Cobra", "SQLite", "SQS"],
+    caseStudy: "dlq-inspector",
+  },
+  {
+    title: "Halx Engineering Skills",
+    description:
+      "A library of 118 portable Agent Skills in Markdown — distributed systems, backend, databases, security, AI-agent engineering — validated by Python tooling with a generated registry and CI gates. For OpenCode, Hermes, and any skills-compatible agent.",
+    github: "https://github.com/HalxDocs/my-engineering-skills",
+    category: "tools",
+    featured: true,
+    stack: ["Markdown", "Python", "JSON Schema", "GitHub Actions"],
+    caseStudy: "engineering-skills",
+  },
+  {
     title: "Aegis",
     description:
       "A deterministic failure simulator in Go, with a TypeScript port and a drift guard that checks both still describe the same world.",
@@ -43,16 +63,6 @@ export const projects = [
     featured: true,
     stack: ["Go", "TypeScript", "React", "JSONL"],
     caseStudy: "aegis",
-  },
-  {
-    title: "DLQ Inspector",
-    description:
-      "A CLI for dead-letter queues. Inspect what failed, group it, dry-run the replay, and recover without turning duplicates into a second outage.",
-    github: "https://github.com/HalxDocs/dlq_inspector",
-    category: "tools",
-    featured: true,
-    stack: ["Go", "Cobra", "SQLite", "SQS"],
-    caseStudy: "dlq-inspector",
   },
   {
     title: "Myshoplet",
